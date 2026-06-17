@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>八年级历史考前闯关题库</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2933;
+      --muted: #6b7280;
+      --line: #e6dccb;
+      --paper: #fffaf1;
+      --panel: #ffffff;
+      --red: #c9272d;
+      --red-dark: #961b22;
+      --gold: #c99735;
+      --green: #177a52;
+      --blue: #255f99;
+      --shadow: 0 18px 45px rgba(78, 55, 28, .13);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(201,151,53,.13) 1px, transparent 1px) 0 0 / 48px 48px,
+        linear-gradient(rgba(201,151,53,.11) 1px, transparent 1px) 0 0 / 48px 48px,
+        radial-gradient(circle at 18% 8%, rgba(201,39,45,.10), transparent 28%),
+        linear-gradient(135deg, #fff8ea 0%, #f5ead8 44%, #eef5f1 100%);
+    }
+
+    button, select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 44px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.18fr .82fr;
+      gap: 26px;
+      align-items: stretch;
+      min-height: 310px;
+      border-bottom: 3px solid rgba(150,27,34,.18);
+      padding-bottom: 24px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 0;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      padding: 7px 12px;
+      border-left: 5px solid var(--red);
+      background: rgba(255,255,255,.68);
+      color: var(--red-dark);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(34px, 5vw, 60px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      color: #251a16;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      color: #4b5563;
+      font-size: 18px;
+      line-height: 1.85;
+    }
+
+    .hero-art {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(150,27,34,.18);
+      background:
+        linear-gradient(160deg, rgba(150,27,34,.9), rgba(37,95,153,.72)),
+        url("data:image/svg+xml,%3Csvg width='760' height='520' viewBox='0 0 760 520' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='760' height='520' fill='%23f7ead2'/%3E%3Cg fill='none' stroke='%238a5b22' stroke-width='2' opacity='.38'%3E%3Cpath d='M72 96h616M72 168h616M72 240h616M72 312h616M72 384h616'/%3E%3Cpath d='M142 66v372M274 66v372M406 66v372M538 66v372M670 66v372'/%3E%3C/g%3E%3Cg font-family='serif' fill='%23573418' opacity='.72'%3E%3Ctext x='86' y='132' font-size='42'%3E史%3C/text%3E%3Ctext x='218' y='204' font-size='38'%3E事%3C/text%3E%3Ctext x='350' y='276' font-size='42'%3E年%3C/text%3E%3Ctext x='482' y='348' font-size='38'%3E表%3C/text%3E%3Ctext x='614' y='420' font-size='42'%3E记%3C/text%3E%3C/g%3E%3Cpath d='M64 438c126-72 218-88 336-48 108 36 178 14 292-58' stroke='%23b51d24' stroke-width='18' fill='none' opacity='.75'/%3E%3C/svg%3E") center / cover;
+      box-shadow: var(--shadow);
+      min-height: 290px;
+    }
+
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(255,255,255,.42);
+    }
+
+    .seal {
+      position: absolute;
+      right: 28px;
+      bottom: 28px;
+      width: 108px;
+      height: 108px;
+      display: grid;
+      place-items: center;
+      border: 3px solid rgba(255,255,255,.8);
+      color: #fff;
+      font-weight: 800;
+      font-size: 24px;
+      line-height: 1.15;
+      text-align: center;
+      background: rgba(150,27,34,.52);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin: 24px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(10px);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .segmented button {
+      min-height: 38px;
+      padding: 0 14px;
+      color: #374151;
+      background: transparent;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .segmented button.active {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(201,39,45,.2);
+    }
+
+    select {
+      min-height: 42px;
+      min-width: 190px;
+      padding: 0 34px 0 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 6px;
+    }
+
+    .primary, .ghost, .danger {
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(201,39,45,.22);
+    }
+
+    .ghost {
+      background: #fff;
+      color: var(--red-dark);
+      border: 1px solid rgba(150,27,34,.2);
+    }
+
+    .danger {
+      color: #fff;
+      background: #7f1d1d;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 260px 1fr 290px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.86);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .panel-sub {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .stage-list {
+      padding: 12px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .stage-button {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      gap: 4px;
+      padding: 12px;
+      border: 1px solid transparent;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 6px;
+    }
+
+    .stage-button.active {
+      border-color: rgba(201,39,45,.42);
+      background: #fff5f3;
+    }
+
+    .stage-button strong {
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .stage-button span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .quiz {
+      min-height: 560px;
+    }
+
+    .quiz-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, #fff, #fff5f1);
+    }
+
+    .progress-wrap {
+      flex: 1 1 260px;
+      min-width: 220px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .progress {
+      height: 10px;
+      background: #f1e6d7;
+      overflow: hidden;
+      border-radius: 999px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      transition: width .25s ease;
+    }
+
+    .score-pill {
+      min-width: 118px;
+      padding: 9px 12px;
+      border: 1px solid rgba(201,39,45,.2);
+      background: #fff;
+      color: var(--red-dark);
+      font-weight: 800;
+      text-align: center;
+      border-radius: 999px;
+    }
+
+    .question-area {
+      padding: 24px;
+    }
+
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid rgba(37,95,153,.2);
+      color: var(--blue);
+      background: #edf6ff;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 999px;
+    }
+
+    .question-text {
+      margin: 18px 0 18px;
+      font-size: 24px;
+      line-height: 1.75;
+      font-weight: 800;
+    }
+
+    .blank {
+      display: inline-block;
+      min-width: 112px;
+      padding: 0 12px 2px;
+      margin: 0 4px;
+      color: var(--red);
+      background: #fff1f1;
+      border-bottom: 3px solid var(--red);
+      text-align: center;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 12px;
+    }
+
+    .option {
+      min-height: 58px;
+      padding: 13px 14px;
+      border: 1px solid #eadfce;
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      border-radius: 8px;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+
+    .option:hover {
+      transform: translateY(-1px);
+      border-color: rgba(201,39,45,.42);
+      background: #fff8f4;
+    }
+
+    .option.selected {
+      border-color: var(--red);
+      background: #fff1f1;
+      color: var(--red-dark);
+      font-weight: 800;
+    }
+
+    .option.correct {
+      border-color: rgba(23,122,82,.5);
+      background: #edfdf5;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .option.wrong {
+      border-color: rgba(201,39,45,.5);
+      background: #fff1f1;
+      color: var(--red-dark);
+      font-weight: 800;
+    }
+
+    .explain {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 5px solid var(--gold);
+      background: #fff8e9;
+      color: #5b4630;
+      line-height: 1.75;
+      display: none;
+    }
+
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .stats {
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .stat {
+      padding: 14px;
+      background: #fff;
+      border: 1px solid #eee1cf;
+      border-radius: 8px;
+    }
+
+    .stat small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat strong {
+      font-size: 24px;
+      color: #271b16;
+    }
+
+    .level {
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      padding: 0 12px;
+      color: #fff;
+      font-weight: 800;
+      background: var(--red);
+      border-radius: 999px;
+    }
+
+    .history {
+      padding: 0 14px 14px;
+      display: grid;
+      gap: 8px;
+      max-height: 280px;
+      overflow: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e8d9c6;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .result-screen {
+      display: none;
+      padding: 28px;
+    }
+
+    .result-box {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #fff, #fff5ee);
+    }
+
+    .score-circle {
+      width: 180px;
+      height: 180px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 12px solid rgba(201,39,45,.18);
+      background: #fff;
+      color: var(--red-dark);
+      font-size: 48px;
+      font-weight: 900;
+    }
+
+    .result-box h2 {
+      margin: 0 0 10px;
+      font-size: 32px;
+    }
+
+    .mistakes {
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mistake {
+      padding: 14px;
+      border: 1px solid #eadfce;
+      background: #fff;
+      line-height: 1.65;
+      border-radius: 8px;
+    }
+
+    .mistake strong { color: var(--red-dark); }
+
+    .empty {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero, .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-art {
+        min-height: 220px;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 20px, 1180px);
+        padding-top: 16px;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .filters, .quiz-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .segmented, select, .primary, .ghost, .danger {
+        width: 100%;
+      }
+
+      .segmented button {
+        flex: 1;
+      }
+
+      .options {
+        grid-template-columns: 1fr;
+      }
+
+      .question-area {
+        padding: 18px;
+      }
+
+      .question-text {
+        font-size: 20px;
+      }
+
+      .result-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">根据八年级上册、下册资料整理</div>
+        <h1>历史考前闯关题库</h1>
+        <p class="lead">用选择填空的方式复习高频考点。红色挖空就是本题关键记忆点，完成一关后自动生成分数和等级：90 分以上优秀，70 分以上良好，60 分以上合格，60 分以下不合格。</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="seal">考前<br>冲刺</div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="filters">
+        <div class="segmented" role="group" aria-label="分册筛选">
+          <button class="book-filter active" data-book="all" type="button">全部</button>
+          <button class="book-filter" data-book="八上" type="button">八上</button>
+          <button class="book-filter" data-book="八下" type="button">八下</button>
+        </div>
+        <select id="stageSelect" aria-label="选择关卡"></select>
+      </div>
+      <button class="primary" id="startBtn" type="button">开始闯关</button>
+    </section>
+
+    <section class="dashboard">
+      <aside class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">关卡目录</h2>
+          <p class="panel-sub">每关 8 题，先打通基础，再回看错题。</p>
+        </div>
+        <div class="stage-list" id="stageList"></div>
+      </aside>
+
+      <section class="panel quiz" aria-live="polite">
+        <div class="quiz-status">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="stageName">请选择关卡</span>
+              <span id="progressText">0 / 0</span>
+            </div>
+            <div class="progress"><span id="progressBar"></span></div>
+          </div>
+          <div class="score-pill" id="liveScore">得分 0</div>
+        </div>
+
+        <div class="question-area" id="questionArea">
+          <span class="source-tag">闯关说明</span>
+          <div class="question-text">选择左侧关卡后点击“开始闯关”，红色挖空处用下面选项补全。</div>
+          <div class="explain" style="display:block;">本页题库来自两份八年级历史知识宝典内容，第一版选取考试高频的时间、人物、事件、制度、会议和影响。</div>
+        </div>
+
+        <div class="result-screen" id="resultScreen"></div>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">成绩记录</h2>
+          <p class="panel-sub">保存在当前浏览器，方便连续刷题。</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <small>最近等级</small>
+            <span class="level" id="latestLevel">未开始</span>
+          </div>
+          <div class="stat">
+            <small>最高分</small>
+            <strong id="bestScore">0</strong>
+          </div>
+          <button class="ghost" id="reviewWrongBtn" type="button">错题再练</button>
+          <button class="danger" id="clearBtn" type="button">清空记录</button>
+        </div>
+        <div class="history" id="historyList"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const stages = [
+      {
+        id: "s1",
+        book: "八上",
+        title: "近代开端与列强侵略",
+        note: "鸦片战争、条约、太平天国、边疆危机",
+        questions: [
+          q("八上", "1839 年 6 月，林则徐领导的 {blank} 显示了中华民族反抗外来侵略的坚强意志。", "虎门销烟", ["虎门销烟", "金田起义", "公车上书", "武昌起义"], "虎门销烟是中国人民禁烟斗争的伟大胜利。"),
+          q("八上", "1842 年，中英签订的不平等条约是 {blank}。", "《南京条约》", ["《南京条约》", "《北京条约》", "《马关条约》", "《辛丑条约》"], "《南京条约》是鸦片战争后签订的条约。"),
+          q("八上", "鸦片战争使中国开始沦为 {blank} 社会。", "半殖民地半封建", ["半殖民地半封建", "资本主义", "社会主义", "封建割据"], "鸦片战争成为中国近代史的开端。"),
+          q("八上", "1851 年，洪秀全发动 {blank}，建号太平天国。", "金田起义", ["金田起义", "黄花岗起义", "南昌起义", "秋收起义"], "太平天国运动开始于金田起义。"),
+          q("八上", "第二次鸦片战争中，英法联军攻入北京并火烧 {blank}。", "圆明园", ["圆明园", "颐和园", "紫禁城", "承德避暑山庄"], "火烧圆明园是第二次鸦片战争中的重大罪行。"),
+          q("八上", "近代割占中国领土最多的国家是 {blank}。", "俄国", ["俄国", "英国", "法国", "日本"], "俄国通过一系列条约割占中国北方大片领土。"),
+          q("八上", "洋务运动的口号主要是 {blank}。", "自强、求富", ["自强、求富", "民主、科学", "扶清灭洋", "实业救国"], "洋务派前期求自强，后期求富。"),
+          q("八上", "洋务运动被评价为中国早期 {blank} 的初步探索。", "现代化", ["现代化", "民主革命", "土地改革", "思想启蒙"], "洋务运动客观上促进了中国民族资本主义的产生。")
+        ]
+      },
+      {
+        id: "s2",
+        book: "八上",
+        title: "救亡图存与民主革命",
+        note: "甲午战争、戊戌变法、辛亥革命、新文化运动",
+        questions: [
+          q("八上", "1895 年，中日签订 {blank}，大大加深了中国半殖民地化程度。", "《马关条约》", ["《马关条约》", "《南京条约》", "《辛丑条约》", "《天津条约》"], "《马关条约》允许日本在通商口岸开设工厂。"),
+          q("八上", "1895 年，康有为、梁启超等发起 {blank}，拉开维新变法运动序幕。", "公车上书", ["公车上书", "武昌起义", "护国战争", "五四运动"], "公车上书是维新变法运动兴起的重要标志。"),
+          q("八上", "1898 年，光绪帝颁布“明定国是”诏书，开始 {blank}。", "戊戌变法", ["戊戌变法", "洋务运动", "辛亥革命", "北伐战争"], "戊戌变法又称百日维新。"),
+          q("八上", "义和团运动提出的口号是 {blank}。", "扶清灭洋", ["扶清灭洋", "自强求富", "民主科学", "驱除鞑虏"], "义和团运动是反帝爱国运动。"),
+          q("八上", "1901 年签订的 {blank} 使清政府沦为帝国主义统治中国的工具。", "《辛丑条约》", ["《辛丑条约》", "《马关条约》", "《南京条约》", "《望厦条约》"], "《辛丑条约》后中国完全陷入半殖民地半封建社会深渊。"),
+          q("八上", "孙中山把同盟会纲领阐发为 {blank}。", "三民主义", ["三民主义", "三大政策", "新三民主义", "民主科学"], "三民主义包括民族、民权、民生。"),
+          q("八上", "1911 年 10 月 10 日爆发的 {blank} 推动辛亥革命发展。", "武昌起义", ["武昌起义", "南昌起义", "金田起义", "秋收起义"], "武昌起义后各省响应，清朝统治走向瓦解。"),
+          q("八上", "1915 年，陈独秀在上海创办《青年杂志》，掀起 {blank}。", "新文化运动", ["新文化运动", "五四运动", "洋务运动", "百日维新"], "新文化运动提倡民主与科学。")
+        ]
+      },
+      {
+        id: "s3",
+        book: "八上",
+        title: "五四运动与中共诞生",
+        note: "五四运动、马克思主义传播、中共一大",
+        questions: [
+          q("八上", "五四运动爆发的直接导火线是 {blank} 上中国外交的失败。", "巴黎和会", ["巴黎和会", "华盛顿会议", "日内瓦会议", "万隆会议"], "巴黎和会将德国在山东权益转让给日本，引发五四运动。"),
+          q("八上", "五四运动的时间是 {blank}。", "1919 年 5 月 4 日", ["1919 年 5 月 4 日", "1911 年 10 月 10 日", "1921 年 7 月", "1915 年 9 月"], "五四运动是中国新民主主义革命的开端。"),
+          q("八上", "五四运动前期主力是学生，后期主力转为 {blank}。", "工人", ["工人", "农民", "资产阶级", "地主阶级"], "上海工人罢工后，工人阶级登上政治舞台。"),
+          q("八上", "五四运动促进了 {blank} 在中国的传播。", "马克思主义", ["马克思主义", "君主立宪思想", "实业救国思想", "天朝田亩制度"], "马克思主义传播为中国共产党成立准备了思想条件。"),
+          q("八上", "俄国十月革命后，李大钊热情宣传 {blank}。", "马克思主义", ["马克思主义", "无政府主义", "中体西用", "三民主义"], "李大钊发表文章较系统地介绍马克思主义。"),
+          q("八上", "1921 年 7 月，中共一大最初在 {blank} 召开。", "上海", ["上海", "北京", "广州", "南京"], "中共一大后转移到浙江嘉兴南湖游船上继续进行。"),
+          q("八上", "中共一大的召开宣告了 {blank} 的诞生。", "中国共产党", ["中国共产党", "中国同盟会", "中华民国", "国民政府"], "中国共产党的诞生是中国历史上开天辟地的大事。"),
+          q("八上", "中共二大第一次提出明确的 {blank} 革命纲领。", "反帝反封建", ["反帝反封建", "平均地权", "自强求富", "和平共处"], "中共二大明确了民主革命纲领。")
+        ]
+      },
+      {
+        id: "s4",
+        book: "八下",
+        title: "新中国成立与巩固",
+        note: "政协会议、开国大典、西藏和平解放、抗美援朝",
+        questions: [
+          q("八下", "1949 年 9 月，中国人民政治协商会议第一届全体会议通过 {blank}，具有临时宪法作用。", "《共同纲领》", ["《共同纲领》", "《中华人民共和国宪法》", "《土地改革法》", "《义勇军进行曲》"], "《共同纲领》在新中国成立初期起临时宪法作用。"),
+          q("八下", "1949 年 10 月 1 日的 {blank} 标志着中华人民共和国成立。", "开国大典", ["开国大典", "政协会议", "土地改革", "三大改造"], "开国大典宣告中华人民共和国中央人民政府成立。"),
+          q("八下", "1951 年，{blank} 和平解放，祖国大陆获得统一。", "西藏", ["西藏", "新疆", "香港", "澳门"], "西藏和平解放使各族人民实现大团结。"),
+          q("八下", "1950 年颁布的 {blank} 推动了土地改革。", "《中华人民共和国土地改革法》", ["《中华人民共和国土地改革法》", "《共同纲领》", "《中华人民共和国宪法》", "《反分裂国家法》"], "土地改革废除了封建土地制度。"),
+          q("八下", "抗美援朝战争的目的可以概括为 {blank}。", "保家卫国", ["保家卫国", "改革开放", "和平统一", "一化三改"], "抗美援朝捍卫了新中国安全。"),
+          q("八下", "抗美援朝中，黄继光、邱少云等被称为 {blank}。", "最可爱的人", ["最可爱的人", "改革先锋", "两弹元勋", "人民公仆"], "中国人民志愿军被誉为最可爱的人。"),
+          q("八下", "新中国奉行 {blank} 的和平外交政策。", "独立自主", ["独立自主", "闭关锁国", "一边倒外交", "门罗主义"], "独立自主的和平外交政策是新中国外交基础。"),
+          q("八下", "1953 年，周恩来提出 {blank}。", "和平共处五项原则", ["和平共处五项原则", "求同存异", "一国两制", "四个全面"], "和平共处五项原则成为处理国与国关系的基本准则。")
+        ]
+      },
+      {
+        id: "s5",
+        book: "八下",
+        title: "社会主义制度建立",
+        note: "一五计划、三大改造、人民代表大会制度、国防建设",
+        questions: [
+          q("八下", "1953 年，党提出过渡时期总路线，核心概括为 {blank}。", "一化三改", ["一化三改", "两个凡是", "四个现代化", "三步走"], "一化指社会主义工业化，三改指三大改造。"),
+          q("八下", "第一个五年计划优先发展 {blank}。", "重工业", ["重工业", "农业", "轻工业", "服务业"], "一五计划改变了我国工业落后的面貌。"),
+          q("八下", "1953 年至 1956 年底，我国进行 {blank}。", "三大改造", ["三大改造", "改革开放", "土地改革", "大跃进"], "三大改造基本完成标志社会主义制度建立。"),
+          q("八下", "三大改造的实质是生产资料私有制转变为 {blank}。", "社会主义公有制", ["社会主义公有制", "资本主义私有制", "封建土地所有制", "家庭联产承包"], "三大改造实现生产资料所有制深刻变革。"),
+          q("八下", "1954 年，第一届全国人民代表大会通过 {blank}。", "《中华人民共和国宪法》", ["《中华人民共和国宪法》", "《共同纲领》", "《土地改革法》", "《民族区域自治法》"], "1954 年宪法是社会主义类型宪法。"),
+          q("八下", "人民代表大会制度是我国的 {blank}。", "根本政治制度", ["根本政治制度", "基本经济制度", "基本民族政策", "外交方针"], "人民代表大会制度体现人民民主原则。"),
+          q("八下", "1949 年 11 月，中国人民解放军 {blank} 司令部成立，标志人民空军正式建立。", "空军", ["空军", "海军", "火箭军", "陆军"], "人民空军是在陆军基础上建立起来的。"),
+          q("八下", "1966 年，中国组建战略导弹部队，又称 {blank}。", "第二炮兵部队", ["第二炮兵部队", "北洋舰队", "东海舰队", "志愿军"], "2015 年第二炮兵部队更名为火箭军。")
+        ]
+      },
+      {
+        id: "s6",
+        book: "八下",
+        title: "探索建设与科技外交",
+        note: "中共八大、大跃进、两弹一星、外交突破",
+        questions: [
+          q("八下", "1956 年召开的 {blank} 是我国建设社会主义道路的一次成功探索。", "中共八大", ["中共八大", "中共十一届三中全会", "中共十四大", "中共二十大"], "中共八大正确分析了国内主要矛盾。"),
+          q("八下", "1958 年全国掀起 {blank} 和人民公社化运动，是探索中的失误。", "大跃进", ["大跃进", "土地改革", "改革开放", "三大改造"], "大跃进忽视了客观经济规律。"),
+          q("八下", "1961 年，我国对国民经济实行“调整、巩固、充实、{blank}”八字方针。", "提高", ["提高", "开放", "改革", "发展"], "八字方针推动国民经济逐步恢复。"),
+          q("八下", "1964 年，我国第一颗 {blank} 爆炸成功。", "原子弹", ["原子弹", "氢弹", "人造地球卫星", "导弹核武器"], "原子弹成功爆炸增强了我国国防实力。"),
+          q("八下", "1970 年，我国第一颗人造地球卫星是 {blank}。", "东方红一号", ["东方红一号", "神舟一号", "嫦娥一号", "北斗一号"], "东方红一号发射成功标志我国航天事业重要突破。"),
+          q("八下", "1973 年，袁隆平在 {blank} 研究方面实现历史性突破。", "籼型杂交水稻", ["籼型杂交水稻", "青蒿素", "结晶牛胰岛素", "高速铁路"], "袁隆平被誉为杂交水稻之父。"),
+          q("八下", "1971 年，中华人民共和国恢复在 {blank} 的一切合法权利。", "联合国", ["联合国", "世贸组织", "亚太经合组织", "世界银行"], "这是中国外交的重大胜利。"),
+          q("八下", "1972 年，中美双方结束长期敌对状态，开始走向关系 {blank}。", "正常化", ["正常化", "军事化", "封闭化", "殖民化"], "1972 年尼克松访华推动中美关系正常化。")
+        ]
+      },
+      {
+        id: "s7",
+        book: "八下",
+        title: "改革开放与现代化",
+        note: "真理标准、十一届三中全会、家庭联产承包、经济特区",
+        questions: [
+          q("八下", "1978 年，《实践是检验真理的唯一标准》引发 {blank}。", "真理标准问题大讨论", ["真理标准问题大讨论", "文化大革命", "土地改革", "三大改造"], "这场讨论成为改革开放的思想先导。"),
+          q("八下", "1978 年 12 月召开的 {blank} 开启改革开放和社会主义现代化建设新时期。", "中共十一届三中全会", ["中共十一届三中全会", "中共八大", "中共十四大", "第一届全国人大"], "会议作出把工作重点转移到现代化建设上来的决策。"),
+          q("八下", "改革首先在 {blank} 取得突破。", "农村", ["农村", "城市", "沿海口岸", "国有企业"], "农村改革率先推行家庭联产承包责任制。"),
+          q("八下", "家庭联产承包责任制是在土地公有制基础上 {blank}。", "包产到户、包干到户", ["包产到户、包干到户", "全行业公私合营", "平均地权", "人民公社化"], "这一制度调动了农民生产积极性。"),
+          q("八下", "1984 年，城市经济体制改革全面铺开，中心环节是增强 {blank}。", "企业活力", ["企业活力", "农业合作", "计划指标", "人民公社"], "城市改革扩大企业自主权。"),
+          q("八下", "1980 年设立的最早经济特区包括深圳、珠海、汕头和 {blank}。", "厦门", ["厦门", "上海", "海南", "广州"], "深圳是最早的经济特区之一。"),
+          q("八下", "1988 年设立的最大经济特区是 {blank}。", "海南", ["海南", "深圳", "浦东", "珠海"], "海南经济特区面积最大。"),
+          q("八下", "1992 年，中共十四大明确提出建立 {blank}。", "社会主义市场经济体制", ["社会主义市场经济体制", "计划经济体制", "家庭联产承包责任制", "人民公社体制"], "这一目标推动经济体制改革深化。")
+        ]
+      },
+      {
+        id: "s8",
+        book: "八下",
+        title: "祖国统一与新时代",
+        note: "一国两制、港澳回归、民族政策、新时代目标",
+        questions: [
+          q("八下", "“一国两制”首先针对 {blank} 问题提出。", "台湾", ["台湾", "香港", "澳门", "西藏"], "一国两制首先针对台湾问题提出，首先成功应用于香港问题。"),
+          q("八下", "1997 年 7 月 1 日，{blank} 回归祖国。", "香港", ["香港", "澳门", "台湾", "海南"], "香港回归洗雪了中华民族百年耻辱。"),
+          q("八下", "1999 年 12 月 20 日，{blank} 回归祖国。", "澳门", ["澳门", "香港", "台湾", "深圳"], "澳门回归是祖国统一进程的重要一步。"),
+          q("八下", "1992 年，海协会和海基会达成坚持一个中国原则的 {blank}。", "九二共识", ["九二共识", "和平共处五项原则", "求同存异", "三通倡议"], "九二共识推动两岸关系发展。"),
+          q("八下", "我国在少数民族聚居地区实行 {blank} 制度。", "民族区域自治", ["民族区域自治", "人民公社", "经济特区", "一国两制"], "民族区域自治是我国基本政治制度之一。"),
+          q("八下", "2012 年，中共十八大提出“{blank}”奋斗目标。", "两个一百年", ["两个一百年", "一化三改", "三步走", "四个现代化"], "两个一百年目标指向民族复兴。"),
+          q("八下", "2021 年 7 月 1 日，中国共产党成立 100 周年，实现第一个百年奋斗目标，全面建成 {blank}。", "小康社会", ["小康社会", "社会主义现代化强国", "经济特区", "人民公社"], "全面建成小康社会是第一个百年奋斗目标。"),
+          q("八下", "2022 年中共二十大提出，以 {blank} 全面推进中华民族伟大复兴。", "中国式现代化", ["中国式现代化", "洋务运动", "君主立宪", "一国两制"], "中国式现代化是新时代推进民族复兴的重要路径。")
+        ]
+      }
+    ];
+
+    let currentBook = "all";
+    let currentStageId = stages[0].id;
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let selected = null;
+    let answers = [];
+    let wrongPool = [];
+
+    const storageKey = "history_quiz_grade8_records_v1";
+    const wrongKey = "history_quiz_grade8_wrong_v1";
+
+    const els = {
+      stageSelect: document.getElementById("stageSelect"),
+      stageList: document.getElementById("stageList"),
+      startBtn: document.getElementById("startBtn"),
+      questionArea: document.getElementById("questionArea"),
+      resultScreen: document.getElementById("resultScreen"),
+      stageName: document.getElementById("stageName"),
+      progressText: document.getElementById("progressText"),
+      progressBar: document.getElementById("progressBar"),
+      liveScore: document.getElementById("liveScore"),
+      latestLevel: document.getElementById("latestLevel"),
+      bestScore: document.getElementById("bestScore"),
+      historyList: document.getElementById("historyList"),
+      clearBtn: document.getElementById("clearBtn"),
+      reviewWrongBtn: document.getElementById("reviewWrongBtn")
+    };
+
+    function q(book, text, answer, options, explain) {
+      return { book, text, answer, options: shuffleStable(options), explain };
+    }
+
+    function shuffleStable(options) {
+      return [...options].sort((a, b) => a.localeCompare(b, "zh-CN"));
+    }
+
+    function filteredStages() {
+      return stages.filter(stage => currentBook === "all" || stage.book === currentBook);
+    }
+
+    function renderStageControls() {
+      const list = filteredStages();
+      if (!list.some(stage => stage.id === currentStageId)) {
+        currentStageId = list[0]?.id || stages[0].id;
+      }
+
+      els.stageSelect.innerHTML = list.map(stage => `<option value="${stage.id}">${stage.book}｜${stage.title}</option>`).join("");
+      els.stageSelect.value = currentStageId;
+
+      els.stageList.innerHTML = list.map(stage => `
+        <button type="button" class="stage-button ${stage.id === currentStageId ? "active" : ""}" data-stage="${stage.id}">
+          <strong>${stage.book} ${stage.title}</strong>
+          <span>${stage.note}</span>
+        </button>
+      `).join("");
+    }
+
+    function getStage() {
+      return stages.find(stage => stage.id === currentStageId) || stages[0];
+    }
+
+    function startStage(customQuestions, customTitle) {
+      const stage = getStage();
+      activeQuestions = customQuestions || stage.questions;
+      currentIndex = 0;
+      selected = null;
+      answers = [];
+      els.resultScreen.style.display = "none";
+      els.questionArea.style.display = "block";
+      els.stageName.textContent = customTitle || `${stage.book} ${stage.title}`;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const answeredCount = answers.length;
+      const score = total ? Math.round(answers.filter(a => a.correct).length / total * 100) : 0;
+      els.progressText.textContent = `${Math.min(currentIndex + 1, total)} / ${total}`;
+      els.progressBar.style.width = `${total ? currentIndex / total * 100 : 0}%`;
+      els.liveScore.textContent = `得分 ${score}`;
+
+      if (!item) {
+        showResult();
+        return;
+      }
+
+      els.questionArea.innerHTML = `
+        <span class="source-tag">${item.book} 高频考点</span>
+        <div class="question-text">${item.text.replace("{blank}", `<span class="blank">请选择</span>`)}</div>
+        <div class="options">
+          ${item.options.map(option => `<button type="button" class="option" data-option="${escapeAttr(option)}">${option}</button>`).join("")}
+        </div>
+        <div class="explain" id="explain"></div>
+        <div class="quiz-actions">
+          <button type="button" class="ghost" id="skipBtn">暂时跳过</button>
+          <button type="button" class="primary" id="submitBtn">确认答案</button>
+        </div>
+      `;
+
+      document.querySelectorAll(".option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selected = btn.dataset.option;
+          document.querySelectorAll(".option").forEach(option => option.classList.remove("selected"));
+          btn.classList.add("selected");
+          document.querySelector(".blank").textContent = selected;
+        });
+      });
+
+      document.getElementById("submitBtn").addEventListener("click", submitAnswer);
+      document.getElementById("skipBtn").addEventListener("click", () => {
+        selected = "";
+        submitAnswer();
+      });
+    }
+
+    function submitAnswer() {
+      const item = activeQuestions[currentIndex];
+      if (selected === null) {
+        pulseOptions();
+        return;
+      }
+
+      const correct = selected === item.answer;
+      const buttons = document.querySelectorAll(".option");
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.option === item.answer) btn.classList.add("correct");
+        if (btn.dataset.option === selected && !correct) btn.classList.add("wrong");
+      });
+
+      answers.push({ ...item, selected, correct });
+      const explain = document.getElementById("explain");
+      explain.style.display = "block";
+      explain.innerHTML = correct
+        ? `答对了。${item.explain}`
+        : `正确答案：<strong>${item.answer}</strong>。${item.explain}`;
+
+      document.getElementById("submitBtn").textContent = currentIndex === activeQuestions.length - 1 ? "查看成绩" : "下一题";
+      document.getElementById("submitBtn").removeEventListener("click", submitAnswer);
+      document.getElementById("submitBtn").addEventListener("click", () => {
+        currentIndex += 1;
+        selected = null;
+        if (currentIndex >= activeQuestions.length) {
+          showResult();
+        } else {
+          renderQuestion();
+        }
+      }, { once: true });
+      document.getElementById("skipBtn").disabled = true;
+
+      const liveScore = Math.round(answers.filter(a => a.correct).length / activeQuestions.length * 100);
+      els.liveScore.textContent = `得分 ${liveScore}`;
+      els.progressBar.style.width = `${(currentIndex + 1) / activeQuestions.length * 100}%`;
+    }
+
+    function showResult() {
+      const total = activeQuestions.length;
+      const correctCount = answers.filter(a => a.correct).length;
+      const score = total ? Math.round(correctCount / total * 100) : 0;
+      const level = getLevel(score);
+      const stage = getStage();
+      const mistakes = answers.filter(a => !a.correct);
+      wrongPool = mergeWrongPool(mistakes);
+      saveWrongPool();
+      saveRecord({
+        title: els.stageName.textContent || `${stage.book} ${stage.title}`,
+        score,
+        level,
+        correct: correctCount,
+        total,
+        date: new Date().toLocaleString("zh-CN", { hour12: false })
+      });
+
+      els.questionArea.style.display = "none";
+      els.resultScreen.style.display = "block";
+      els.resultScreen.innerHTML = `
+        <div class="result-box">
+          <div class="score-circle">${score}</div>
+          <div>
+            <h2>${level}</h2>
+            <p>本关答对 ${correctCount} / ${total} 题。${score >= 90 ? "状态很稳，考前保持手感。" : score >= 70 ? "基础不错，建议把错题再刷一遍。" : score >= 60 ? "已经过线，重点补红色挖空知识点。" : "先别急，错题回看会很有帮助。"}</p>
+            <div class="quiz-actions">
+              <button type="button" class="primary" id="againBtn">再闯一次</button>
+              <button type="button" class="ghost" id="wrongAgainBtn">只练错题</button>
+            </div>
+          </div>
+        </div>
+        <div class="mistakes">
+          ${mistakes.length ? mistakes.map(item => `
+            <div class="mistake">
+              <div>${item.text.replace("{blank}", `<strong>${item.answer}</strong>`)}</div>
+              <div>你的答案：${item.selected || "跳过"}</div>
+            </div>
+          `).join("") : `<div class="mistake">本关全对，没有错题。</div>`}
+        </div>
+      `;
+
+      document.getElementById("againBtn").addEventListener("click", () => startStage());
+      document.getElementById("wrongAgainBtn").addEventListener("click", () => {
+        if (mistakes.length) startStage(mistakes, "本关错题再练");
+      });
+      renderRecords();
+    }
+
+    function getLevel(score) {
+      if (score >= 90) return "优秀";
+      if (score >= 70) return "良好";
+      if (score >= 60) return "合格";
+      return "不合格";
+    }
+
+    function saveRecord(record) {
+      const records = readRecords();
+      records.unshift(record);
+      localStorage.setItem(storageKey, JSON.stringify(records.slice(0, 12)));
+    }
+
+    function readRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function readWrongPool() {
+      try {
+        return JSON.parse(localStorage.getItem(wrongKey) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function mergeWrongPool(mistakes) {
+      const map = new Map(readWrongPool().map(item => [item.text + item.answer, item]));
+      mistakes.forEach(item => map.set(item.text + item.answer, {
+        book: item.book,
+        text: item.text,
+        answer: item.answer,
+        options: item.options,
+        explain: item.explain
+      }));
+      return Array.from(map.values()).slice(0, 40);
+    }
+
+    function saveWrongPool() {
+      localStorage.setItem(wrongKey, JSON.stringify(wrongPool));
+    }
+
+    function renderRecords() {
+      const records = readRecords();
+      const best = records.reduce((max, item) => Math.max(max, item.score), 0);
+      els.bestScore.textContent = best;
+      els.latestLevel.textContent = records[0]?.level || "未开始";
+      els.historyList.innerHTML = records.length ? records.map(item => `
+        <div class="history-item">
+          <span>${item.title}<br>${item.date}</span>
+          <strong>${item.score} 分 ${item.level}</strong>
+        </div>
+      `).join("") : `<div class="empty">还没有成绩，先开始一关。</div>`;
+    }
+
+    function pulseOptions() {
+      document.querySelectorAll(".option").forEach(btn => {
+        btn.animate([
+          { transform: "translateX(0)" },
+          { transform: "translateX(-4px)" },
+          { transform: "translateX(4px)" },
+          { transform: "translateX(0)" }
+        ], { duration: 180, iterations: 1 });
+      });
+    }
+
+    function escapeAttr(value) {
+      return value.replace(/"/g, "&quot;");
+    }
+
+    document.querySelectorAll(".book-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".book-filter").forEach(item => item.classList.remove("active"));
+        btn.classList.add("active");
+        currentBook = btn.dataset.book;
+        renderStageControls();
+      });
+    });
+
+    els.stageSelect.addEventListener("change", () => {
+      currentStageId = els.stageSelect.value;
+      renderStageControls();
+    });
+
+    els.stageList.addEventListener("click", event => {
+      const btn = event.target.closest(".stage-button");
+      if (!btn) return;
+      currentStageId = btn.dataset.stage;
+      renderStageControls();
+    });
+
+    els.startBtn.addEventListener("click", () => startStage());
+
+    els.clearBtn.addEventListener("click", () => {
+      localStorage.removeItem(storageKey);
+      localStorage.removeItem(wrongKey);
+      wrongPool = [];
+      renderRecords();
+    });
+
+    els.reviewWrongBtn.addEventListener("click", () => {
+      const pool = readWrongPool();
+      if (!pool.length) {
+        els.historyList.innerHTML = `<div class="empty">现在还没有错题，先完成一关。</div>`;
+        return;
+      }
+      activeQuestions = pool.slice(0, 12);
+      startStage(activeQuestions, "错题再练");
+    });
+
+    renderStageControls();
+    renderRecords();
+  </script>
+</body>
+</html>
